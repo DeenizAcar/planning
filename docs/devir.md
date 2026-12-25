@@ -5,7 +5,7 @@
 - **Eşitleme:** `js/sync.js`; Supabase projesi `planning-sync` (`private.rooms`, `room_get`/`room_put`). Üç oda: Güzin'inki, Deniz'inki, ortak patika. Hepsi uçtan uca şifreli. **Özel linkler (`#bag=…`) repoya yazılmaz.** Patika kodu Güzin'in kodundan tek yönlü türer; Deniz'inki kendi şifreli kaydındaki `patika` alanındadır.
 - **Kararlar:** Dilek ve örgüler onay istenmeden paylaşılır (Deniz istedi); site bunu bir kez bilgi penceresiyle söyler, tek tek gizlenebilir. Deniz'de gün 05.00'te biter.
 - **Sıradaki adım:** Yok; istek gelirse devam.
-- **Bekleyen onay:** Yok. Deniz'in doğum günü bilinmiyor, Sandık'tan kendisi ekleyebilir (şifreli kayda gider, repoya değil).
+- **Bekleyen onay:** Yok. Deniz'in doğum günü kendi şifreli kaydında (`bday`), Sandık'tan değişir; repoya yazılmaz.
 - **Dikkat:** Ücretsiz Supabase projesi uzun süre hiç kullanılmazsa duraklar; veriler cihazda kalır, panelden yeniden başlatılır. Repo herkese açık; kişisel bilgi ekleme. Veri biçimi değişirse `clean()`, `flat()` ve `build()` eski kayıtları korumalı. Yeni js dosyası `sw.js` listesine, yeni klasör `pages.yml`'deki `cp` satırına eklenmeli. Patika dolarsa (~430 bin karakter) en eski düz mesajlar düşer.
 
 ## Dosyalar
