@@ -3,7 +3,7 @@
 const KOY = self.KIM === 'deniz';
 const CACHE = KOY ? 'deniz-2027' : 'guzin-2027';
 const UP = KOY ? '../' : '';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'kur.webmanifest', ...['css/style.css', ...['app', 'data', 'art', 'store', 'sync', 'kim', 'dunya', 'koy', 'koy-art', 'hediye', 'yol'].map((f) => `js/${f}.js`), `icons/${KOY ? 'deniz' : 'icon'}-192.png`].map((f) => UP + f)];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'kur.webmanifest', ...['css/style.css', ...['app', 'data', 'art', 'store', 'sync', 'kim', 'dunya', 'koy', 'koy-art', 'hediye', 'yol', 'isik', 'sahne'].map((f) => `js/${f}.js`), `icons/${KOY ? 'deniz' : 'icon'}-192.png`].map((f) => UP + f)];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

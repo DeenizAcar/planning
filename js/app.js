@@ -1,7 +1,9 @@
 import { YEAR, MONTHS, DAYS, DAYS_SHORT, COLORS, MOODS } from './data.js';
 import { ME, YOU, YOUN, NAMES, KEY, DAY_STARTS_AT } from './kim.js';
-import { BDAY, BDAY_LETTERS, BDAY_THEME, BDAY_POKES, SPECIAL, MOOD_REPLY, THEMES, SAYINGS, POKES, S, STITCH, mascot, mascots, trees, hillsBack, hillsFront, wishTree, spriteSvg } from './dunya.js';
-import { flower, icon, sun, moon, cloud, bunting, balloon, cake } from './art.js';
+import { BDAY, BDAY_LETTERS, BDAY_THEME, BDAY_POKES, SPECIAL, MOOD_REPLY, THEMES, SAYINGS, POKES, S, STITCH, mascot, mascots, trees, wishTree, spriteSvg } from './dunya.js';
+import { flower, icon, shade, sun, moon, bunting, balloon, cake } from './art.js';
+import { light, mix } from './isik.js';
+import { land, cloud, bottomScene, air, parallax, rest } from './sahne.js';
 import { GIFTS, gift, parcel } from './hediye.js';
 import { kendi as cloudSync, patika, patikaFrom, readCode } from './sync.js';
 import { loadYol, saveYol, onYolTab, publish, sameYol } from './yol.js';
@@ -98,31 +100,40 @@ function dailyLine() {
 }
 
 /* ---------- Manzara ---------- */
-const isNight = () => { const h = new Date().getHours(); return h >= 20 || h < 6; };
 const seasonOf = (m) => (m === 11 || m < 2 ? 'kis' : m < 5 ? 'bahar' : m < 8 ? 'yaz' : 'guz');
 let sceneKey = '';
 let pamukKey = '';
+let wind = null;
 
 function drawScene() {
   const m = monthOf(sel);
-  const night = isNight();
   const party = sel === bday();
+  const theme = party ? BDAY_THEME : THEMES[m];
+  const [s1, s2, h1, h2, , pop, drift] = theme;
+  const L = light(m, [s1, s2]);
+  const night = L.night > .5;
   document.body.dataset.view = view;
-  if (sceneKey !== `${m}${night}${party}`) {
-    sceneKey = `${m}${night}${party}`;
-    const [s1, s2, h1, h2, ground, pop, drift] = party ? BDAY_THEME : THEMES[m];
+  if (sceneKey !== `${m}|${L.key}|${party}`) {
+    const newTitle = sceneKey.split('|')[2] !== `${party}`;
+    sceneKey = `${m}|${L.key}|${party}`;
+    // Gece olunca sayfanın zemini de hafifçe loşlaşır
+    L.ground = ME === 'deniz' ? mix(theme[4], '#8a7ddb', L.night * .48) : mix(theme[4], '#7d80c6', L.night * .38);
     const st = document.documentElement.style;
-    Object.entries({ '--sky1': s1, '--sky2': s2, '--h1': h1, '--h2': h2, '--ground': ground, '--pop': pop }).forEach(([k, v]) => st.setProperty(k, v));
+    Object.entries({ '--sky1': s1, '--sky2': s2, '--h1': h1, '--h2': h2, '--ground': L.ground, '--pop': pop, '--g1': L.sky[0], '--g2': L.sky[1], '--g3': L.sky[2], '--cl': mix(L.sky[1], '#ffffff', .25), '--ox': `${L.x}%`, '--oy': `${L.y}%` }).forEach(([k, v]) => st.setProperty(k, v));
     document.body.classList.toggle('night', night);
     document.body.classList.toggle('party', party);
-    const [name, big] = party ? ['İyi ki doğdun', NAMES[ME].ad] : [NAMES[ME].in, String(YEAR)];
-    $('#scene h1').innerHTML = `<span class="name">${name}</span> <span class="digits" aria-label="${big}">${[...big].map((c) => `<i aria-hidden="true">${c}</i>`).join('')}</span>`;
-    $('meta[name=theme-color]').content = night ? '#37315f' : s1;
-    const bits = Array.from({ length: 16 }, (_, i) => `<i class="${drift}" style="left:${(i * 6.3 + 2) % 100}%;animation-delay:${-i * 1.7}s;animation-duration:${11 + (i % 5) * 2}s"></i>`).join('');
-    const stars = night ? Array.from({ length: 26 }, (_, i) => `<b style="left:${(i * 37) % 100}%;top:${(i * 23) % 62}%;animation-delay:${-i * .4}s"></b>`).join('') : '';
-    $('#sky').innerHTML = `<div class="orb">${night ? moon : sun}</div>${stars}<div class="cloud c1">${cloud}</div><div class="cloud c2">${cloud}</div><div class="cloud c3">${cloud}</div><div class="drift">${bits}</div>${party ? `<div class="bunting">${bunting}</div>${['#ff8fb3', '#ffd24d', '#7cc9f2', '#b99af2', '#8fd488', '#ffae70'].map((c, i) => `<div class="balloon" style="left:${[3, 38, 52, 63, 78, 94][i]}%;animation-delay:${-i * 3.1}s;animation-duration:${15 + (i % 3) * 3}s">${balloon(c)}</div>`).join('')}` : ''}`;
-    $('#hillsBack').innerHTML = hillsBack(m);
-    $('#hillsFront').innerHTML = hillsFront();
+    if (newTitle) {
+      const [name, big] = party ? ['İyi ki doğdun', NAMES[ME].ad] : [NAMES[ME].in, String(YEAR)];
+      $('#scene h1').innerHTML = `<span class="name">${name}</span> <span class="digits" aria-label="${big}">${[...big].map((c) => `<i aria-hidden="true" data-c="${c}">${c}</i>`).join('')}</span>`;
+    }
+    $('meta[name=theme-color]').content = L.sky[0];
+    $('#sky').innerHTML = `<div class="orb">${L.up ? sun : moon}</div>${[0, 1, 2, 1, 0].map((k, i) => `<div class="cloud c${i + 1}">${cloud(k)}</div>`).join('')}${party ? `<div class="bunting">${bunting}</div>${['#ff8fb3', '#ffd24d', '#7cc9f2', '#b99af2', '#8fd488', '#ffae70'].map((c, i) => `<div class="balloon" style="left:${[3, 38, 52, 63, 78, 94][i]}%;animation-delay:${-i * 3.1}s;animation-duration:${15 + (i % 3) * 3}s">${balloon(c)}</div>`).join('')}` : ''}`;
+    const [back, front] = shade(land(m, theme, L)).split('<!--on-->');
+    $('#hillsBack').innerHTML = back;
+    $('#hillsFront').innerHTML = front;
+    $('#dip').innerHTML = shade(bottomScene(m, theme, L));
+    wind ??= air($('#stars'), $('#air'));
+    wind.set(drift, L.night);
   }
   const flowers = Math.min(7, peek(sel).items.filter((i) => i.done).length);
   const season = party ? 'parti' : seasonOf(m);
@@ -331,9 +342,11 @@ function go(v, k = sel) {
   const moved = v !== view || k !== sel;
   const run = () => {
     const newMsg = k !== sel;
+    const turned = v !== view;
     view = v;
     sel = clamp(k);
     render();
+    if (turned) { const c = $('#main').classList; c.remove('enter'); void $('#main').offsetWidth; c.add('enter'); }
     if (newMsg) say(dailyLine(), false);
   };
   if (moved && quick?.value.trim()) {
@@ -679,6 +692,11 @@ function patikaView() {
 }
 
 const isHere = (who) => Date.now() - (yol[`v/${who}`] ?? 0) < 12 * 36e5;
+$('#sky').insertAdjacentHTML('beforebegin', '<canvas id="stars" aria-hidden="true"></canvas>');
+$('#hillsFront').insertAdjacentHTML('afterend', '<canvas id="air" aria-hidden="true"></canvas>');
+parallax($('#scene'));
+$('#main').insertAdjacentHTML('afterend', '<div id="dip" aria-hidden="true"></div>');
+rest($('#scene'), $('#dip'));
 $('#scene').insertAdjacentHTML('beforeend', '<button class="visitor" id="visitor" data-act="tab" data-id="patika" hidden></button><button class="parcel" id="parcel" data-act="gift-open" hidden></button>');
 function drawVisitors() {
   const v = $('#visitor'), p = $('#parcel');
@@ -895,7 +913,7 @@ const ACT = {
     p.classList.add('hop');
     burst(p, 6);
     if (sel === bday()) return say(BDAY_POKES[Math.floor(Math.random() * BDAY_POKES.length)]);
-    say(isNight() ? S.sleep : POKES[Math.floor(Math.random() * POKES.length)]);
+    say(document.body.classList.contains('night') ? S.sleep : POKES[Math.floor(Math.random() * POKES.length)]);
   },
   chest,
   'link-copy': async () => {
