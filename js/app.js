@@ -417,7 +417,7 @@ function letter() {
     <p>Ben Pamuk. 2027 koyun yılıymış, o yüzden bu yıl bana emanet. Beni sana Deniz gönderdi.</p>
     <p>Burası senin çayırın. Bir iş bitirdiğinde yünüme çiçek takılır. Her gün bir çiçek seçersen yıl sonunda 365 çiçeklik bir bahçen olur. Alışkanlıklarını örer, dileklerini ağaca bağlarız.</p>
     <p>Adının anlamı “seçkin” demekmiş. Bence de.</p>
-    <p class="tiny">Yazdıklarını senden başka kimse okuyamaz. ${cloudSync.meta() ? 'Sana gelen linki telefonunda da bilgisayarında da aç, ikisinde de aynı çayırı görürsün. Link sana özel, kimseyle paylaşma.' : 'Arada bir Sandık\'tan yedek almayı unutma.'}</p>
+    <p class="tiny">${cloudSync.meta() ? 'Sana gelen linki telefonunda da bilgisayarında da aç, ikisinde de aynı çayırı görürsün. Yazdıklarını yalnızca bu linki bilen görebilir, o yüzden kimseyle paylaşma.' : 'Arada bir Sandık\'tan yedek almayı unutma.'}</p>
     <div class="actions"><button class="btn" data-act="hello-ok">Hadi başlayalım</button></div></div>`;
   dlg.showModal();
 }
@@ -729,4 +729,4 @@ render();
 say(dailyLine(), false);
 badge();
 start();
-if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {}); // olmazsa site yine çalışır, yalnızca internetsiz açılmaz
