@@ -501,7 +501,7 @@ function badge() {
 const myLink = () => `${location.origin}${location.pathname}#bag=${cloudSync.meta().code}`;
 async function join(text) {
   const code = cloudSync.readCode(text);
-  if (!code) return toast('Bu link eksik görünüyor. Sana gelen linkin tamamını aç.');
+  if (!code) { keepLink(); return toast('Bu link eksik görünüyor. Sana gelen linkin tamamını aç.'); }
   const old = cloudSync.meta();
   if (old?.code !== code) {
     if (old && !(await ask({ title: 'Başka bir çayıra geçilsin mi?', text: 'Bu cihaz şu an başka bir linke bağlı. Geçersen buradaki kayıtlar yeni linktekilerle birleşir.', yes: 'Geç' }))) return keepLink();
