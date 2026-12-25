@@ -15,10 +15,21 @@ export const readCode = (s) => {
 
 /* ---------- Şifre ---------- */
 const cache = {};
+// Koddan anahtar türetmek bilerek yavaştır; sonucu sakla ki her açılışta beklenmesin (kod zaten bu cihazda duruyor)
+const DERIVED = `${SITE}-anahtar`;
+const derived = () => { try { return JSON.parse(localStorage.getItem(DERIVED)) ?? {}; } catch { return {}; } };
+async function derive(code, salt, n) {
+  const k = `${salt}:${code}`;
+  const old = derived()[k];
+  if (old) return unb64(old);
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 200000 }, base, n));
+  try { localStorage.setItem(DERIVED, JSON.stringify({ ...derived(), [k]: b64(bits) })); } catch { /* yer yoksa her seferinde türetilir */ }
+  return bits;
+}
 function secrets(code, salt) {
   return (cache[salt + code] ??= (async () => {
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
-    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 200000 }, base, 512));
+    const bits = await derive(code, salt, 512);
     return {
       id: [...bits.slice(32)].map((b) => b.toString(16).padStart(2, '0')).join(''),
       key: await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']),
@@ -122,7 +133,7 @@ function room(name, salt, { clean, merge, same, save }) {
   return {
     meta,
     link: (code) => setMeta({ code, rev: 0, base: clean({}), at: 0 }),
-    unlink: () => localStorage.removeItem(META),
+    unlink: () => { localStorage.removeItem(META); localStorage.removeItem(DERIVED); },
     exists: async (code) => (await rpc('room_get', { p_id: (await secrets(code, salt)).id })).length > 0,
     // io.get(): güncel durum, io.set(s): başka cihazdan gelenle birleşmiş durum
     sync: (io) => locked(async () => {
@@ -154,8 +165,4 @@ export const kendi = room('bag', ME === 'deniz' ? 'deniz-2027-koy' : 'guzin-2027
 export const patika = room('patika', 'patika-2027', { clean: cleanYol, merge: mergeYol, same: sameYol, save: saveYol });
 
 // Patikanın kodu Güzin'in kodundan tek yönlü türer (geriye doğru bulunamaz); Deniz'inki kendi şifreli kaydında durur.
-export async function patikaFrom(code) {
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('guzin-2027-patika'), iterations: 200000 }, base, 128);
-  return [...new Uint8Array(bits)].map((b) => ABC[b % 32]).join('');
-}
+export const patikaFrom = async (code) => [...await derive(code, 'guzin-2027-patika', 128)].map((b) => ABC[b % 32]).join('');

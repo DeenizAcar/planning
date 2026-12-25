@@ -506,6 +506,7 @@ async function syncNow() {
     await cloudSync.sync(io);
     await syncYol();
     syncErr = false;
+    maybeYol();
   } catch {
     syncErr = true;
   }
@@ -531,7 +532,7 @@ async function join(text) {
       if (!(await cloudSync.exists(code))) { keepLink(); return toast('Bu link burada bulunamadı. Doğru linkin tamamını açtığından emin ol.'); }
     } catch { /* internet yok: bağ kurulur, bağlantı gelince eşitlenir */ }
     cloudSync.link(code);
-    if (dlg.open) dlg.close();
+    if (dlg.open && form) { form = null; dlg.close(); } // linkin yapıştırıldığı Sandık
   }
   keepLink();
   const ok = await syncNow();
@@ -561,7 +562,7 @@ async function syncYol() {
   if (old?.code !== code) {
     if (old) yol = {};
     patika.link(code);
-    setTimeout(() => { if (view === 'patika') render(); maybeYol(); });
+    setTimeout(() => { if (view === 'patika') render(); });
   }
   if (state.yol) {
     const next = publish(yol, state);
@@ -1005,8 +1006,9 @@ setInterval(() => { if (!document.hidden) syncSoon(0); }, 20000);
 setInterval(() => { if (!document.hidden && view === 'patika') syncSoon(0); }, 6000); // patikadayken mesajlar çabuk gelsin
 
 async function start() {
-  if (location.hash.startsWith('#bag=')) await join(location.hash);
-  else if (cloudSync.meta()) { keepLink(); await syncNow(); }
+  const first = location.hash.startsWith('#bag=') ? join(location.hash) : cloudSync.meta() ? (keepLink(), syncNow()) : null;
+  // Karşılama ağı sonsuza dek beklemesin; eşitleme arkada sürer
+  await Promise.race([first, new Promise((r) => { setTimeout(r, 5000); })]);
   if (dlg.open || askDlg.open) return;
   if (!state.met) letter();
   else { maybeBday(); maybeYol(); }
