@@ -129,3 +129,31 @@ export const POKES = [
   'Meee!', 'Hihi, gıdıklandım.', 'Bir daha sev, bir daha!', 'Yünüm yeni yıkandı, dikkat.',
   'Meee dedim, yani seni seviyorum.', 'Çiçeklerim düşmesin!', 'Burası benim en sevdiğim çayır.', 'Hop!',
 ];
+
+export const BDAY_LETTERS = 'GÜZİN';
+
+// Çayırın bütün sözleri. Koyunkiler koy.js'te aynı adlarla durur.
+export const S = {
+  mascot: 'Pamuk', sleep: 'Mmm… beş dakika daha…',
+  tabs: { orgu: 'Örgüler', dilek: 'Dilekler', bahce: 'Bahçe' },
+  wait1: "2027'ye bir gün kaldı! Bu gece heyecandan uyuyamam.",
+  wait: (n) => `2027'ye ${n} gün kaldı. Çayırı şimdiden hazırlayalım mı?`,
+  bday: 'İyi ki doğdun Güzin! Pastan aşağıda, mumları sen üfle.', bday1: 'Yarın çok önemli bir gün. Ben hiçbir şey bilmiyorum.', bdayN: (n) => `${n} gün sonra bir şey var ama söyleyemem. Ağzım yün dolu.`,
+  empty: 'Sayfa tertemiz. Pamuk ilk işini bekliyor.',
+  moodQ: 'Bugün hangi çiçeksin?', waterQ: "Pamuk'la su iç", water8: 'Sekiz bardak! Çayır da sen de sulandınız.',
+  allDone: 'Hepsi bitti! Şimdi ayaklarını uzat.',
+  habitSub: 'Her gün bir ilmek at, ay sonunda atkın hazır', habitBlank: 'Henüz şişte ilmek yok. Her gün yapmak istediğin küçük bir şey seç: su içmek, on sayfa okumak, erken yatmak.', habitAdd: 'Yeni örgü başlat', habitNew: 'Yeni örgü', habitEdit: 'Örgüyü düzenle', habitUnit: 'ilmek', habitDel: (n) => ` Bütün yıl attığın ${n} ilmek de sökülecek.`, habitEx: 'On sayfa okumak',
+  wishHead: 'Dilek ağacı', wishCount: (n, d) => `${n} dilek bağlı, ${d} tanesi çiçek açtı`, wishBlank: '2027 için bir dilek tut, dala kurdele bağla', wishAdd: 'Kurdele bağla', wishNew: 'Bir dilek tut', wishUndo: 'Yeniden kurdeleye çevir', wishDone: 'Bu dilek gerçekleşti!', wishToast: 'Bir dilek çiçek açtı!', wishEx: 'Deniz kenarında bir hafta',
+  gardenHead: '365 günlük bahçe', gardenCount: (n) => `Bu yıl ${n} çiçek açtı`, gardenBlank: 'Her gün çiçeğini seç, bahçe kendiliğinden dolsun',
+  bdayWish: 'Dileğimi ağaca bağla', bdayText: 'Her muma bir dokun. Acele yok, pasta kaçmıyor. Pamuk ucundan azıcık yemiş olabilir.', bdayAfter: 'Sönen her mum için çayırda bir çiçek açtı. İstersen dileğini ağaca bağla, yıl boyu orada sallansın.',
+  exit: 'Pamuk burada bekler, yazdıkların kayıtlı.', letterBtn: "Pamuk'un mektubunu oku", ready: 'Çayırın hazır. Telefonunda da bilgisayarında da aynı.', later: 'İnternet gelince çayırın eşitlenecek.', words: ['çiçek', 'örgü', 'dilek'],
+  linked: 'Telefonun ve bilgisayarın aynı çayırı görüyor.', unlinked: 'Yazdıkların şu an yalnızca bu tarayıcıda duruyor. Sana özel linki açarsan bütün cihazlarında aynı çayırı görürsün.',
+  dayNote: 'Bugün için sana bir not bırakılmış! Aşağıda duruyor.', news: "Deniz'den bir şey geldi! Patikaya bakalım mı?",
+  yol: ['Komşumuz var!', 'Deniz çayırın hemen yanındaki koya taşındı, araya da bir patika açıldı. Birbirinize mesaj yazabilir, not bırakabilir, hediye gönderebilirsiniz. Dilek ağacını ve örgülerini artık Deniz de görebiliyor, sen de onunkileri görüyorsun.', 'Günlük işlerin, notların ve çiçeklerin paylaşılmaz. Deniz’in görmesini istemediğin bir dilek ya da örgü varsa kalemine dokunup “Deniz görmesin”i işaretle.'],
+  bdayHello: ['İyi ki doğdun Güzin!', 'Bugün çayırda herkes erken kalktı. Balonları şişirdik, bayrakları astık, pastayı da çiçeklerle süsledik.', 'Yeni yaşın yün gibi yumuşak, çayır gibi geniş olsun. Bugün listende tek iş var: kutlanmak.'],
+  letter: (link) => `<h2>Merhaba Güzin!</h2>
+    <p>Ben Pamuk. 2027 koyun yılıymış, o yüzden bu yıl bana emanet. Beni sana Deniz gönderdi.</p>
+    <p>Burası senin çayırın. Bir iş bitirdiğinde yünüme çiçek takılır. Her gün bir çiçek seçersen yıl sonunda 365 çiçeklik bir bahçen olur. Alışkanlıklarını örer, dileklerini ağaca bağlarız.</p>
+    <p>Adının anlamı “seçkin” demekmiş. Bence de.</p>
+    <p class="tiny">${link ? 'Sana gelen linki telefonunda da bilgisayarında da aç, ikisinde de aynı çayırı görürsün. Yazdıklarını yalnızca bu linki bilen görebilir, o yüzden kimseyle paylaşma. Dileklerini ve örgülerini Deniz de görür, gizlediklerin hariç.' : "Arada bir Sandık'tan yedek almayı unutma."}</p>`,
+};

@@ -1,6 +1,9 @@
 // Önce ağ, olmazsa önbellek: güncellemeler hemen gelir, internetsiz de açılır.
-const CACHE = 'guzin-2027';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/data.js', 'js/art.js', 'js/store.js', 'js/sync.js', 'manifest.webmanifest', 'icons/icon-192.png'];
+// deniz/sw.js de bu dosyayı kullanır; yollar oradan bir üst klasöre bakar.
+const KOY = self.KIM === 'deniz';
+const CACHE = KOY ? 'deniz-2027' : 'guzin-2027';
+const UP = KOY ? '../' : '';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'kur.webmanifest', ...['css/style.css', ...['app', 'data', 'art', 'store', 'sync', 'kim', 'dunya', 'koy', 'koy-art', 'hediye', 'yol'].map((f) => `js/${f}.js`), `icons/${KOY ? 'deniz' : 'icon'}-192.png`].map((f) => UP + f)];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

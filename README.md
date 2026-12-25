@@ -1,15 +1,13 @@
-# Güzin'in 2027'si
+# Güzin'in ve Deniz'in 2027'si
 
-Pamuk adlı bir kuzunun çayırında geçen, Güzin'e özel 2027 planlama sitesi.
+Yan yana iki planlama sitesi: Güzin'in çayırı (kuzu Pamuk) ve Deniz'in koyu (mavi kuzu Miço). Aynı kod ikisini de çalıştırır; hangisi olduğunu `<html data-kim>` söyler.
 
-**Site:** https://deenizacar.github.io/planning/
+- **Çayır:** https://deenizacar.github.io/planning/
+- **Koy:** https://deenizacar.github.io/planning/deniz/
 
-- **Gün:** işler, ruh hâli çiçeği, su, günün güzel şeyi
-- **Hafta:** çamaşır ipine asılı yedi gün
-- **Ay:** 2027 resmî tatilleri ve özel günleriyle takvim
-- **Örgüler:** her gün bir ilmek atılan alışkanlıklar
-- **Dilekler:** kurdele bağlanan dilek ağacı
-- **Bahçe:** yılın 365 çiçeği
+Bölümler: Gün, Hafta, Ay, Örgüler/Dalgalar (alışkanlıklar), Dilekler/Şişeler, Bahçe/Resif (365 gün) ve **Patika**.
 
-Veriler tarayıcıda (localStorage) durur. Özel linkle (`#bag=…`) açılan cihazlar, uçtan uca şifreli bir kopya üzerinden (Supabase) kendiliğinden eşitlenir; anahtar linktedir, sunucuya gitmez. Özel link bu repoya asla yazılmamalı.
+**Patika** iki siteyi bağlar: mesaj, hediye, ileri tarihli sürpriz, kalp, dilek ve örgülere not, maskot ziyareti. Paylaşılan yalnızca "gizli" işaretlenmemiş dilekler ile örgülerdir; günler, notlar ve ruh hâli paylaşılmaz.
+
+Veriler tarayıcıda (localStorage) durur. Özel linkle (`#bag=…`) açılan cihazlar uçtan uca şifreli bir kopya üzerinden (Supabase) eşitlenir; anahtar linktedir, sunucuya gitmez. Özel linkler bu repoya asla yazılmamalı.
 Derleme yok: düz HTML, CSS ve JS. `main`'e push edilince GitHub Actions yayınlar.

@@ -1,15 +1,17 @@
 # Devir notu
 
 ## Şu anki durum
-- **Ne:** Güzin için 2027 planlama sitesi (düz HTML/CSS/JS, derleme yok), yayında: https://deenizacar.github.io/planning/ . 15 Ocak doğum günü teması ve telefon-bilgisayar eşitlemesi var.
-- **Eşitleme:** `js/sync.js`; Supabase projesi `planning-sync` (`private.rooms`, `room_get`/`room_put`). Kayıt uçtan uca şifreli, anahtar özel linkte (`#bag=…`). **Özel link repoya yazılmaz**, Deniz'de ve Güzin'de durur.
+- **Ne:** İki kardeş site (düz HTML/CSS/JS, derleme yok). Güzin: https://deenizacar.github.io/planning/ , Deniz: https://deenizacar.github.io/planning/deniz/ . Aralarında "Patika" var (mesaj, hediye, kalp, not, ziyaret). İkisinde de altta, kullanılınca kaybolan "Kısayol oluştur" var.
+- **Eşitleme:** `js/sync.js`; Supabase projesi `planning-sync` (`private.rooms`, `room_get`/`room_put`). Üç oda: Güzin'inki, Deniz'inki, ortak patika. Hepsi uçtan uca şifreli. **Özel linkler (`#bag=…`) repoya yazılmaz.** Patika kodu Güzin'in kodundan tek yönlü türer; Deniz'inki kendi şifreli kaydındaki `patika` alanındadır.
+- **Kararlar:** Dilek ve örgüler onay istenmeden paylaşılır (Deniz istedi); site bunu bir kez bilgi penceresiyle söyler, tek tek gizlenebilir. Deniz'de gün 05.00'te biter.
 - **Sıradaki adım:** Yok; istek gelirse devam.
-- **Bekleyen onay:** Yok.
-- **Dikkat:** Ücretsiz Supabase projesi uzun süre hiç kullanılmazsa duraklar; veriler cihazda kalır, panelden yeniden başlatılır. Repo herkese açık; kişisel bilgi ekleme. Veri biçimi değişirse `js/store.js` içindeki `clean()` eski kayıtları korumalı (localStorage anahtarı `guzin-2027`).
+- **Bekleyen onay:** Yok. Deniz'in doğum günü bilinmiyor, Sandık'tan kendisi ekleyebilir (şifreli kayda gider, repoya değil).
+- **Dikkat:** Ücretsiz Supabase projesi uzun süre hiç kullanılmazsa duraklar; veriler cihazda kalır, panelden yeniden başlatılır. Repo herkese açık; kişisel bilgi ekleme. Veri biçimi değişirse `clean()`, `flat()` ve `build()` eski kayıtları korumalı. Yeni js dosyası `sw.js` listesine, yeni klasör `pages.yml`'deki `cp` satırına eklenmeli. Patika dolarsa (~430 bin karakter) en eski düz mesajlar düşer.
 
 ## Dosyalar
-- `js/data.js` aylar, tatiller, renk temaları, Pamuk'un sözleri
-- `js/art.js` bütün SVG çizimler
-- `js/store.js` kayıt, doğrulama, yedek
-- `js/sync.js` şifreleme, birleştirme, eşitleme
-- `js/app.js` bölümler ve etkileşim
+- `js/kim.js` hangi site, adlar, anahtarlar; `js/dunya.js` o sitenin veri ve çizimlerini seçer
+- `js/data.js` ortak veriler + çayırın sözleri; `js/koy.js` koyun sözleri
+- `js/art.js` çayır, `js/koy-art.js` koy, `js/hediye.js` hediye çizimleri
+- `js/store.js` kayıt, doğrulama; `js/yol.js` patika defteri; `js/sync.js` şifreleme, birleştirme, eşitleme
+- `js/app.js` bölümler ve etkileşim; `deniz/` koyun sayfası, manifesti, service worker'ı
+- `kur.webmanifest` masaüstü/Android kurulumu için (start_url'lü); iPhone'da start_url'süz `manifest.webmanifest` kalır ki kısayol özel linki korusun

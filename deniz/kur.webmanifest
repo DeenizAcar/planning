@@ -1,0 +1,31 @@
+{
+  "name": "Deniz'in 2027'si",
+  "short_name": "Deniz 2027",
+  "lang": "tr",
+  "id": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8f0fb",
+  "theme_color": "#9fb9e8",
+  "icons": [
+    {
+      "src": "../icons/deniz-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/deniz-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/deniz-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "./"
+}

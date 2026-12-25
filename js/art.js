@@ -9,7 +9,7 @@ function petals(n, rx, ry, dist, fill, turn = 0) {
   return s;
 }
 
-function face(kind, y = 20) {
+export function face(kind, y = 20) {
   const eyes = {
     open: `<circle cx="17.4" cy="${y - .6}" r=".95" fill="${INK}"/><circle cx="22.6" cy="${y - .6}" r=".95" fill="${INK}"/>`,
     happy: `<path d="M16.2 ${y}q1.2-1.8 2.4 0M21.4 ${y}q1.2-1.8 2.4 0" class="ln"/>`,
@@ -53,13 +53,14 @@ const ICONS = {
   damla: '<path d="M12 3q7 8 7 12a7 7 0 0 1-14 0q0-4 7-12z" class="d"/><path d="M9 15.500q.4 2.3 2.4 2.8" stroke="#fff"/>',
 };
 
-export function sprite() {
+export function sprite(kinds = FLOWERS, extraIcons = {}, extra = '') {
+  const icons = { ...ICONS, ...extraIcons };
   let s = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>';
-  for (const k in FLOWERS) s += `<symbol id="fl-${k}" viewBox="0 0 40 40">${FLOWERS[k]}</symbol>`;
-  for (const k in ICONS) s += `<symbol id="ic-${k}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</g></symbol>`;
+  for (const k in kinds) s += `<symbol id="fl-${k}" viewBox="0 0 40 40">${kinds[k]}</symbol>`;
+  for (const k in icons) s += `<symbol id="ic-${k}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</g></symbol>`;
   // Bir ilmek: örgüdeki "V"
   s += '<symbol id="ilmek" viewBox="0 0 30 34"><path d="M15 32Q4 25 1.5 9 1.5 2 7 2q5 0 6.5 7Q15 17 15 32z"/><path d="M15 32q11-7 13.5-23Q28.5 2 23 2q-5 0-6.5 7Q15 17 15 32z"/><path d="M6.5 8q1 8 5 14M23.5 8q-1 8-5 14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></symbol>';
-  return s + '</defs></svg>';
+  return `${s}${extra}</defs></svg>`;
 }
 
 export const flower = (k, cls = '') => `<svg class="fl ${cls}" aria-hidden="true"><use href="#fl-${k}"/></svg>`;
@@ -69,18 +70,20 @@ export const icon = (k, cls = '') => `<svg class="ic ${cls}" aria-hidden="true">
 const WOOL = [[64, 66, 26], [92, 50, 27], [124, 46, 28], [156, 56, 26], [172, 82, 26], [160, 108, 25], [130, 120, 26], [98, 120, 26], [68, 110, 25], [54, 88, 24]];
 const PINS = [[128, 40], [160, 62], [100, 58], [138, 82], [172, 92], [118, 108], [150, 114]];
 
-export function pamuk({ flowers = 0, season = 'kis', sleep = false } = {}) {
+const BEYAZ = { wool: '#fff', shade: '#e9e2f3', curl: '#e2d8ee', kit: ['#ff7f9f', '#ff9cc0'] };
+// Miço aynı koyunun mavisidir: yünü, atkısı ve takılanlar dışarıdan gelir (koy-art.js)
+export function pamuk({ flowers = 0, season = 'kis', sleep = false } = {}, tone = BEYAZ, pinArt = null) {
   const wool = WOOL.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
   const shade = WOOL.slice(5, 9).map(([x, y, r]) => `<circle cx="${x}" cy="${y + 3}" r="${r}"/>`).join('');
   const curl = [[112, 72], [146, 92], [96, 98], [140, 58], [122, 92], [164, 78]].map(([x, y]) => `<path d="M${x - 6} ${y}q6-8 12 0"/>`).join('');
   const kinds = ['mutlu', 'harika', 'sakin', 'uzgun'];
   const pins = PINS.slice(0, flowers).map(([x, y], i) => {
     const k = kinds[i % 4];
-    return `<svg x="${x - 13}" y="${y - 13}" width="26" height="26" viewBox="0 0 40 40" class="pin">${FLOWERS[k].replace(/<path[^>]*>|<circle[^>]*fill="#4a2545"\/>/g, '')}</svg>`;
+    return `<svg x="${x - 13}" y="${y - 13}" width="26" height="26" viewBox="0 0 40 40" class="pin">${pinArt ? pinArt[k] : FLOWERS[k].replace(/<path[^>]*>|<circle[^>]*fill="#4a2545"\/>/g, '')}</svg>`;
   }).join('');
   const leg = (x, c) => `<path d="M${x} 126v26" stroke="${c}" stroke-width="13" stroke-linecap="round"/>`;
   const wear = {
-    kis: '<path d="M25 53q20-32 53-10l-3 9Q50 38 28 60z" fill="#ff7f9f"/><path d="M29 47Q35 13 60 20q18 5 17 22-24-14-48 5z" fill="#ff9cc0"/><circle cx="59" cy="16" r="9" fill="#fff"/><path d="M34 116q24 16 46-1l4 11q-27 18-53 1z" fill="#ff7f9f"/><path d="M70 122l16-3 5 30-15 3z" fill="#ff9cc0"/><path d="M73 133l15-3M75 142l14-3" stroke="#fff" stroke-width="3"/>',
+    kis: `<path d="M25 53q20-32 53-10l-3 9Q50 38 28 60z" fill="${tone.kit[0]}"/><path d="M29 47Q35 13 60 20q18 5 17 22-24-14-48 5z" fill="${tone.kit[1]}"/><circle cx="59" cy="16" r="9" fill="#fff"/><path d="M34 116q24 16 46-1l4 11q-27 18-53 1z" fill="${tone.kit[0]}"/><path d="M70 122l16-3 5 30-15 3z" fill="${tone.kit[1]}"/><path d="M73 133l15-3M75 142l14-3" stroke="#fff" stroke-width="3"/>`,
     bahar: [[30, 50], [43, 40], [58, 38], [72, 44]].map(([x, y], i) => `<svg x="${x - 10}" y="${y - 10}" width="20" height="20" viewBox="0 0 40 40">${petals(5, 7, 8, 9.5, ['#ff9cc0', '#ffd24d', '#c4a2f7', '#ff9cc0'][i])}<circle cx="20" cy="20" r="6" fill="#fff6c9"/></svg>`).join(''),
     yaz: '<path d="M10 50q40-26 78-4 5 7-4 8Q48 40 17 60q-9-1-7-10z" fill="#ffdc7a"/><path d="M27 46q4-26 25-25 20 1 22 20-24-9-47 5z" fill="#ffe7a0"/><path d="M27 46q23-14 47-5l-1-8q-22-8-45 5z" fill="#ff8a7a"/>',
     parti: '<path d="M29 42L55-14l19 52q-22 14-45 4z" fill="#ffd24d"/><path d="M36 27l31-8M43 12l18-5M31 38l40-9" stroke="#ff7fa6" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="-14" r="9" fill="#7cc9f2"/><path d="M36 116q22 14 42-1" fill="none" stroke="#b48cf5" stroke-width="8" stroke-linecap="round"/><path d="M57 122l-15-9v19zM57 122l15-9v19z" fill="#b48cf5"/><circle cx="57" cy="122" r="5" fill="#ffd24d"/>',
@@ -92,14 +95,14 @@ export function pamuk({ flowers = 0, season = 'kis', sleep = false } = {}) {
   return `<svg viewBox="0 0 205 162" aria-hidden="true">
     <ellipse cx="112" cy="156" rx="76" ry="6" fill="#4a2545" opacity=".13"/>
     ${leg(88, '#5b3554')}${leg(146, '#5b3554')}${leg(104, INK)}${leg(162, INK)}
-    <g class="tail"><circle cx="193" cy="84" r="11" fill="#fff"/></g>
-    <g fill="#e9e2f3">${shade}</g><g fill="#fff">${wool}<ellipse cx="114" cy="84" rx="58" ry="42"/></g>
-    <g fill="none" stroke="#e2d8ee" stroke-width="3.5" stroke-linecap="round">${curl}</g>
+    <g class="tail"><circle cx="193" cy="84" r="11" fill="${tone.wool}"/></g>
+    <g fill="${tone.shade}">${shade}</g><g fill="${tone.wool}">${wool}<ellipse cx="114" cy="84" rx="58" ry="42"/></g>
+    <g fill="none" stroke="${tone.curl}" stroke-width="3.5" stroke-linecap="round">${curl}</g>
     ${pins}
     <g class="head">
       <path d="M22 66Q2 58 1 74q3 13 22 6z" fill="#6b4263"/><path d="M76 66q20-8 21 8-3 13-22 6z" fill="#6b4263"/>
       <path d="M20 72Q20 42 49 42t29 30q0 38-29 38T20 72z" fill="${INK}"/>
-      <g fill="#fff"><circle cx="35" cy="48" r="12"/><circle cx="50" cy="42" r="14"/><circle cx="66" cy="49" r="11"/></g>
+      <g fill="${tone.wool}"><circle cx="35" cy="48" r="12"/><circle cx="50" cy="42" r="14"/><circle cx="66" cy="49" r="11"/></g>
       ${eyes}
       <circle cx="28" cy="91" r="5.5" fill="#ff8fb3" opacity=".85"/><circle cx="70" cy="91" r="5.5" fill="#ff8fb3" opacity=".85"/>
       <path d="M45.5 89.500h7q0 4.5-3.5 4.500t-3.5-4.500z" fill="#ffb7cd"/><path d="M42 97q3.5 4 7 0 3.5 4 7 0" fill="none" stroke="#ffb7cd" stroke-width="2.4" stroke-linecap="round"/>
@@ -138,10 +141,10 @@ export const bunting = `<svg viewBox="0 0 1440 90" preserveAspectRatio="xMidYMin
 
 export const balloon = (c) => `<svg viewBox="0 0 60 130" aria-hidden="true"><path d="M30 70q-10 20 0 32t-2 28" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M30 2q27 0 27 30 0 26-27 38Q3 58 3 32 3 2 30 2z" fill="${c}"/><path d="M24 74l6-6 6 6z" fill="${c}"/><path d="M13 28q1-13 11-17" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></svg>`;
 
-export function cake(out) {
+export function cake(out, letters = 'GÜZİN') {
   const cols = ['#ff8fb3', '#ffc93a', '#63bdf0', '#8fd488', '#b48cf5'];
   const drip = (x0, x1, y, c) => { let d = `M${x0} ${y}`; for (let x = x0, i = 0; x < x1; x += 34, i++) d += `v14q17 20 34 0v-14`; return `<path d="${d}z" fill="${c}"/>`; };
-  const candles = [...'GÜZİN'].map((l, i) => {
+  const candles = [...letters].map((l, i) => {
     const x = 132 + i * 49;
     const lit = !out.has(i);
     return `<g data-act="candle" data-n="${i}" class="hit" role="button" tabindex="0" aria-label="${i + 1}. mum, ${lit ? 'yanıyor' : 'söndü'}"><rect x="${x - 23}" y="0" width="46" height="112" fill="transparent"/><rect x="${x - 15}" y="48" width="30" height="66" rx="9" fill="${cols[i]}"/><text x="${x}" y="91" text-anchor="middle" class="cl">${l}</text><path d="M${x} 48v-9" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>${lit ? `<g class="flame" style="transform-origin:${x}px 40px;animation-delay:${-i * .23}s"><path d="M${x} 4q15 18 11 28-3 9-11 9t-11-9q-4-10 11-28z" fill="#ffb23e"/><path d="M${x} 20q7 9 5 14-2 5-5 5t-5-5q-2-5 5-14z" fill="#fff3b0"/></g>` : `<path class="smoke" d="M${x} 32q-7-8 0-15t0-14" fill="none" stroke="#a58fa8" stroke-width="4" stroke-linecap="round"/>`}</g>`;
