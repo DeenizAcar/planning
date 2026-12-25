@@ -1,6 +1,6 @@
 // Önce ağ, olmazsa önbellek: güncellemeler hemen gelir, internetsiz de açılır.
 const CACHE = 'guzin-2027';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/data.js', 'js/art.js', 'js/store.js', 'manifest.webmanifest', 'icons/icon-192.png'];
+const FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/data.js', 'js/art.js', 'js/store.js', 'js/sync.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

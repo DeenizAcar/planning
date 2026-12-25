@@ -47,6 +47,8 @@ const ICONS = {
   kalem: '<path d="M5 19l1-4.500L16 4.500l3.5 3.500L9.5 18z" fill="#ffd24d"/><path d="M14 6.500l3.5 3.5"/>',
   sil: '<path d="M6.5 6.500l11 11M17.5 6.500l-11 11" stroke-width="2.6"/>',
   tik: '<path d="M5.5 12.500l4.5 4.5 8.5-9.5" stroke-width="3.4"/>',
+  pasta: '<path d="M12 3.500v4" stroke-width="2.4"/><path d="M4 19v-6q0-3 3-3h10q3 0 3 3v6z" fill="#ff9cc0"/><path d="M4 13.500q2 2.5 4 0 2 2.5 4 0 2 2.5 4 0 2 2.5 4 0V12q0-2-3-2H7q-3 0-3 2z" fill="#fff"/><path d="M2.5 19.500h19"/>',
+  bag: '<rect x="2.5" y="4" width="13" height="10" rx="2.5" fill="#7cc9f2"/><path d="M6 18h6"/><rect x="14" y="9" width="7.5" height="12" rx="2.2" fill="#ff9cc0"/>',
   sandik: '<rect x="3" y="10" width="18" height="10" rx="2.5" fill="#ffae70"/><path d="M3 11V9q0-4.5 4.5-4.500h9Q21 4.5 21 9v2z" fill="#ffd24d"/><path d="M10.2 10h3.600v3.600h-3.600z" fill="#fff"/>',
   damla: '<path d="M12 3q7 8 7 12a7 7 0 0 1-14 0q0-4 7-12z" class="d"/><path d="M9 15.500q.4 2.3 2.4 2.8" stroke="#fff"/>',
 };
@@ -81,6 +83,7 @@ export function pamuk({ flowers = 0, season = 'kis', sleep = false } = {}) {
     kis: '<path d="M25 53q20-32 53-10l-3 9Q50 38 28 60z" fill="#ff7f9f"/><path d="M29 47Q35 13 60 20q18 5 17 22-24-14-48 5z" fill="#ff9cc0"/><circle cx="59" cy="16" r="9" fill="#fff"/><path d="M34 116q24 16 46-1l4 11q-27 18-53 1z" fill="#ff7f9f"/><path d="M70 122l16-3 5 30-15 3z" fill="#ff9cc0"/><path d="M73 133l15-3M75 142l14-3" stroke="#fff" stroke-width="3"/>',
     bahar: [[30, 50], [43, 40], [58, 38], [72, 44]].map(([x, y], i) => `<svg x="${x - 10}" y="${y - 10}" width="20" height="20" viewBox="0 0 40 40">${petals(5, 7, 8, 9.5, ['#ff9cc0', '#ffd24d', '#c4a2f7', '#ff9cc0'][i])}<circle cx="20" cy="20" r="6" fill="#fff6c9"/></svg>`).join(''),
     yaz: '<path d="M10 50q40-26 78-4 5 7-4 8Q48 40 17 60q-9-1-7-10z" fill="#ffdc7a"/><path d="M27 46q4-26 25-25 20 1 22 20-24-9-47 5z" fill="#ffe7a0"/><path d="M27 46q23-14 47-5l-1-8q-22-8-45 5z" fill="#ff8a7a"/>',
+    parti: '<path d="M29 42L55-14l19 52q-22 14-45 4z" fill="#ffd24d"/><path d="M36 27l31-8M43 12l18-5M31 38l40-9" stroke="#ff7fa6" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="-14" r="9" fill="#7cc9f2"/><path d="M36 116q22 14 42-1" fill="none" stroke="#b48cf5" stroke-width="8" stroke-linecap="round"/><path d="M57 122l-15-9v19zM57 122l15-9v19z" fill="#b48cf5"/><circle cx="57" cy="122" r="5" fill="#ffd24d"/>',
     guz: '<path d="M50 40q-10-18 6-30 16 10 8 30-6 4-14 0z" fill="#f28a45"/><path d="M57 42V18M57 30l6-6M57 34l-6-6" stroke="#b85a22" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
   }[season];
   const eyes = sleep
@@ -125,6 +128,29 @@ export const hillsFront = () => `<svg viewBox="0 0 1440 170" preserveAspectRatio
 export const sun = `<svg viewBox="0 0 120 120" aria-hidden="true"><g class="rays" stroke="#ffd24d" stroke-width="8" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => `<path d="M60 ${i % 2 ? 9 : 5}v9" transform="rotate(${i * 30} 60 60)"/>`).join('')}</g><circle cx="60" cy="60" r="36" fill="#ffdc66"/><path d="M45 58q4-6 8 0M67 58q4-6 8 0M52 68q8 9 16 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="67" r="4.5" fill="#ff9c8a"/><circle cx="77" cy="67" r="4.5" fill="#ff9c8a"/></svg>`;
 export const moon = `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M74 18a44 44 0 1 0 28 62A38 38 0 0 1 74 18z" fill="#fff0b0"/><path d="M36 66q4 5 9 0M54 76q4 5 9 0M42 80q5 4 8 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></svg>`;
 export const cloud = `<svg viewBox="0 0 160 80" aria-hidden="true"><g fill="#fff"><circle cx="45" cy="50" r="24"/><circle cx="78" cy="36" r="30"/><circle cx="114" cy="50" r="23"/><rect x="34" y="46" width="92" height="28" rx="14"/></g></svg>`;
+
+/* ---------- Doğum günü ---------- */
+export const bunting = `<svg viewBox="0 0 1440 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => {
+  const x = i * 60 + 30;
+  const y = 10 + Math.sin(((x % 480) / 480) * Math.PI) * 34;
+  return `<path d="M${x - 21} ${y}h42l-21 36z" fill="${['#ff8fb3', '#ffd24d', '#7cc9f2', '#b99af2', '#8fd488'][i % 5]}"/>`;
+}).join('')}<path d="M0 8Q240 80 480 8Q720 80 960 8Q1200 80 1440 8" fill="none" stroke="#fff" stroke-width="5"/></svg>`;
+
+export const balloon = (c) => `<svg viewBox="0 0 60 130" aria-hidden="true"><path d="M30 70q-10 20 0 32t-2 28" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M30 2q27 0 27 30 0 26-27 38Q3 58 3 32 3 2 30 2z" fill="${c}"/><path d="M24 74l6-6 6 6z" fill="${c}"/><path d="M13 28q1-13 11-17" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></svg>`;
+
+export function cake(out) {
+  const cols = ['#ff8fb3', '#ffc93a', '#63bdf0', '#8fd488', '#b48cf5'];
+  const drip = (x0, x1, y, c) => { let d = `M${x0} ${y}`; for (let x = x0, i = 0; x < x1; x += 34, i++) d += `v14q17 20 34 0v-14`; return `<path d="${d}z" fill="${c}"/>`; };
+  const candles = [...'GÜZİN'].map((l, i) => {
+    const x = 132 + i * 49;
+    const lit = !out.has(i);
+    return `<g data-act="candle" data-n="${i}" class="hit" role="button" tabindex="0" aria-label="${i + 1}. mum, ${lit ? 'yanıyor' : 'söndü'}"><rect x="${x - 23}" y="0" width="46" height="112" fill="transparent"/><rect x="${x - 15}" y="48" width="30" height="66" rx="9" fill="${cols[i]}"/><text x="${x}" y="91" text-anchor="middle" class="cl">${l}</text><path d="M${x} 48v-9" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>${lit ? `<g class="flame" style="transform-origin:${x}px 40px;animation-delay:${-i * .23}s"><path d="M${x} 4q15 18 11 28-3 9-11 9t-11-9q-4-10 11-28z" fill="#ffb23e"/><path d="M${x} 20q7 9 5 14-2 5-5 5t-5-5q-2-5 5-14z" fill="#fff3b0"/></g>` : `<path class="smoke" d="M${x} 32q-7-8 0-15t0-14" fill="none" stroke="#a58fa8" stroke-width="4" stroke-linecap="round"/>`}</g>`;
+  }).join('');
+  return `<svg viewBox="0 0 460 330" class="cake"><ellipse cx="230" cy="312" rx="218" ry="14" fill="#fff"/><path d="M190 312h80l18 16H172z" fill="#fff"/>
+    ${candles}<rect x="92" y="108" width="276" height="100" rx="22" fill="#ffd9e8"/>${drip(94, 366, 116, '#ff9cc0')}<rect x="92" y="106" width="276" height="22" rx="11" fill="#ff9cc0"/>
+    <rect x="44" y="202" width="374" height="108" rx="24" fill="#fff3cf"/>${drip(44, 418, 210, '#c4a2f7')}<rect x="44" y="200" width="374" height="22" rx="11" fill="#c4a2f7"/>
+    ${[84, 157, 230, 303, 376].map((x, i) => `<svg x="${x - 19}" y="262" width="38" height="38" viewBox="0 0 40 40">${FLOWERS[['mutlu', 'harika', 'sakin', 'mutlu', 'harika'][i]]}</svg>`).join('')}</svg>`;
+}
 
 /* ---------- Dilek ağacı ---------- */
 export const WISH_SPOTS = [[150, 212], [226, 170], [300, 218], [378, 160], [456, 214], [530, 172], [600, 220], [190, 118], [264, 84], [340, 108], [416, 76], [492, 112], [560, 104], [112, 160], [640, 158], [300, 150], [452, 146], [376, 226]];

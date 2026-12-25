@@ -209,10 +209,29 @@ dialog h2 { font-size: 1.9rem; margin-bottom: 14px; } dialog p { margin-bottom: 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px; } .stack { display: grid; gap: 10px; justify-items: stretch; } .stack .link { text-align: center; }
 .colors { border: 0; padding: 0; margin: 0; display: flex; gap: 10px; flex-wrap: wrap; } .colors legend { font-weight: 600; margin-bottom: 6px; } .colors label { margin: 0; position: relative; cursor: pointer; } .colors input { position: absolute; opacity: 0; inset: 0; } .colors i { display: block; width: 42px; height: 42px; border-radius: 50%; background: var(--c); box-shadow: var(--puff); } .colors input:checked + i { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); } .colors input:focus-visible + i { outline: 3px dashed var(--ink); outline-offset: 8px; }
-.hello-pamuk { width: 190px; margin: -4px auto 8px; } .hello h2 { text-align: center; } .tiny { font-size: .88rem; color: var(--soft); } .hello .actions { justify-content: center; }
+.hello-pamuk svg { overflow: visible; } .hello-pamuk { width: 190px; margin: -4px auto 8px; } .hello h2 { text-align: center; } .tiny { font-size: .88rem; color: var(--soft); } .hello .actions { justify-content: center; }
 #toast { position: fixed; left: 50%; bottom: 100px; translate: -50% 30px; opacity: 0; background: var(--ink); color: #fff; border-radius: 22px; padding: 11px 22px; font-weight: 600; pointer-events: none; transition: .3s; z-index: 20; width: max-content; max-width: calc(100vw - 40px); } #toast.on { opacity: 1; translate: -50% 0; }
 .pop { position: fixed; z-index: 30; pointer-events: none; animation: pop 1s ease-out forwards; margin: -13px; } .pop .fl { width: 26px; height: 26px; }
 
+/* Doğum günü */
+.party .name { font-family: var(--disp); font-weight: 800; }
+.digits i:nth-child(5) { color: #7fcf78; animation-delay: -.6s; }
+.party .digits { font-size: clamp(8rem, 20vw, 15.5rem); }
+.bunting { position: absolute; inset: 0 0 auto; } .bunting svg { width: 100%; height: 90px; display: block; }
+.balloon { position: absolute; width: 58px; bottom: -150px; animation: float 16s linear infinite; }
+.drift .confetti { width: 9px; height: 15px; border-radius: 3px; background: #ffd24d; } .drift .confetti:nth-child(3n) { background: #7cc9f2; } .drift .confetti:nth-child(3n+1) { background: #ff7fa6; }
+.bday { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 44px; align-items: center; margin-bottom: 44px; }
+.bday h2 { font-size: 2.7rem; margin-bottom: 14px; } .bday p { max-width: 42ch; margin-bottom: 18px; } .bday .link { margin-left: 14px; }
+.cake { width: 100%; display: block; overflow: visible; } .cl { font: 800 24px var(--disp); fill: #4a2545; }
+.flame { animation: flicker .7s ease-in-out infinite alternate; } .smoke { animation: smoke 2.4s ease-out forwards; }
+.cell > .bd { position: absolute; right: 8px; top: 6px; width: 32px; height: 32px; } .plot .bd { width: 88%; height: 88%; color: #4a2545; background: #ffe2ee; border-radius: 50%; padding: 2px; }
+/* Cihaz bağlama */
+.chest::after { content: ''; display: none; width: 11px; height: 11px; border-radius: 50%; background: #5cc06a; } .chest[data-sync=ok]::after, .chest[data-sync=wait]::after { display: block; } .chest[data-sync=wait]::after { background: #ffb23e; }
+.codeform { margin-top: 24px; border-top: 2px dashed var(--line); padding-top: 18px; }
+
+@keyframes float { to { transform: translate(24px, -760px) rotate(6deg); } }
+@keyframes flicker { from { transform: scale(.92) rotate(-4deg); } to { transform: scale(1.08, 1.12) rotate(4deg); } }
+@keyframes smoke { to { transform: translateY(-16px); opacity: 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes sail { from { left: -200px; } to { left: 105%; } }
 @keyframes wink { 50% { opacity: .2; } }
@@ -242,6 +261,7 @@ dialog h2 { font-size: 1.9rem; margin-bottom: 14px; } dialog p { margin-bottom: 
   .fence button { flex: 1 1 0; min-width: 0; font-size: .72rem; padding: 10px 0 7px; border-radius: 30px 30px 9px 9px; }
   .day, .wishes { grid-template-columns: minmax(0, 1fr); gap: 28px; } .treewrap { position: static; }
   .sheet { padding: 20px 16px 18px 42px; } .sheet::before { left: 10px; } .num { font-size: 4.2rem; } .rest { font-size: 1.6rem; } .datehead h2 { gap: 10px; }
+  .party .digits { font-size: min(34vw, 13rem); } .party .name { font-size: 2.1rem; } .bday { grid-template-columns: minmax(0, 1fr); gap: 18px; text-align: center; margin-bottom: 30px; } .bday h2 { font-size: 2rem; } .bday p { margin-inline: auto; } .bday .link { margin: 8px 0 0; } .cell > .bd { width: 26px; height: 26px; top: auto; bottom: 5px; right: 4px; }
   .stepper { gap: 10px; } .stepper h2 { min-width: 0; flex: 1; font-size: 1.9rem; }
   .line { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 20px; gap: 14px; } .line::before { left: 5px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; }
   .wash { min-height: 0; rotate: none; border-top: 0; border-left: 9px solid var(--c); border-radius: 8px 22px 22px 8px; padding: 10px 60px 12px 16px; } .wash::before { left: -20px; top: 24px; translate: none; width: 30px; height: 12px; box-shadow: inset -10px 0 0 #c98a5b; }
@@ -251,4 +271,4 @@ dialog h2 { font-size: 1.9rem; margin-bottom: 14px; } dialog p { margin-bottom: 
   .knit { grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 10px; margin: 0 12px; } .scarfhead { flex-wrap: wrap; } .scarfhead span { order: 3; width: 100%; margin: 0; } .scarfhead h3 { flex: 1; min-width: 0; }
   .garden { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } .bed { padding: 0 9px 11px; border-radius: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition: none !important; } .drift { display: none; } .cloud.c1 { left: 8%; } .cloud.c2 { left: 38%; } .cloud.c3 { left: 78%; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition: none !important; } .drift { display: none; } .balloon { bottom: 40%; } .cloud.c1 { left: 8%; } .cloud.c2 { left: 38%; } .cloud.c3 { left: 78%; } }

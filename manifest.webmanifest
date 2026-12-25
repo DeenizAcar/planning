@@ -2,7 +2,7 @@
   "name": "Güzin'in 2027'si",
   "short_name": "Güzin 2027",
   "lang": "tr",
-  "start_url": "./",
+  "id": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#dfebfb",

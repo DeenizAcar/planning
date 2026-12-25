@@ -11,5 +11,5 @@ Pamuk adlı bir kuzunun çayırında geçen, Güzin'e özel 2027 planlama sitesi
 - **Dilekler:** kurdele bağlanan dilek ağacı
 - **Bahçe:** yılın 365 çiçeği
 
-Veriler yalnızca ziyaretçinin kendi tarayıcısında (localStorage) durur; Sandık'tan yedeklenir.
+Veriler tarayıcıda (localStorage) durur. Özel linkle (`#bag=…`) açılan cihazlar, uçtan uca şifreli bir kopya üzerinden (Supabase) kendiliğinden eşitlenir; anahtar linktedir, sunucuya gitmez. Özel link bu repoya asla yazılmamalı.
 Derleme yok: düz HTML, CSS ve JS. `main`'e push edilince GitHub Actions yayınlar.

@@ -1,5 +1,6 @@
 // Sabit veriler: aylar, özel günler, Pamuk'un sözleri, ay temaları.
 export const YEAR = 2027;
+export const BDAY = '2027-01-15';
 
 export const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 export const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
@@ -9,6 +10,7 @@ export const DAYS_SHORT = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 export const SPECIAL = {
   '2027-01-01': { t: 'Yılbaşı', off: true },
   '2027-01-04': { t: 'Miraç Kandili' },
+  '2027-01-15': { t: "Güzin'in doğum günü", bday: true },
   '2027-01-22': { t: 'Berat Kandili' },
   '2027-02-06': { t: 'Koyun Yılı başlıyor' },
   '2027-02-08': { t: 'Ramazan başlangıcı' },
@@ -82,6 +84,8 @@ export const THEMES = [
   ['#7fa6d9', '#e0eef8', '#8abdab', '#b1d6c8', '#d2e9df', '#ff9a94', 'snow'],
 ];
 
+export const BDAY_THEME = ['#c9a8fb', '#ffe3ef', '#ffbcd8', '#ffcfe3', '#ffe2ee', '#ffa3ca', 'confetti'];
+
 export const SAYINGS = [
   'Bugün de çok güzelsin Güzin. Bilgin olsun.',
   'Bir şey yetişmezse kaçmaz, yarın da buradayız.',
@@ -114,6 +118,11 @@ export const SAYINGS = [
   'Bitirdiğin her iş için yünüme bir çiçek takıyorum.',
   'Bugün bir şeyi ilk kez dene, minicik olsa da.',
   'Telefonu bırak, ağaca bak. Sonra bana geri dön.',
+];
+
+export const BDAY_POKES = [
+  'İyi ki doğdun Güzin!', 'Pastadan bana da kaldı mı?', 'Meee ki doğdun!', 'Bugün bütün çayır senin için süslendi.',
+  'Bu şapkayı sabahtan beri takıyorum.', 'Dünya bugün biraz daha güzelleşmişti.',
 ];
 
 export const POKES = [
